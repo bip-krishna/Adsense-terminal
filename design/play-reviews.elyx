@@ -1,0 +1,90 @@
+import "./find-feedback.elyx" as forms
+
+export PlayReviews = frame : forms.FindFeedback {
+  meta: {code: "src/PlayReviews.jsx#PlayReviews"},
+
+  privacy {
+    width: 524px,
+    contents: "This unofficial reader sends the package ID to Google Play. Google restricts automated access to this endpoint. Local runs use the same rules."
+  }
+
+  actions {
+    width: 524px,
+
+    space {
+      display: .none
+    }
+
+    layout.stack.justify-content: .space-between,
+
+    limit {
+      count {
+        contents: "Up to 150 reviews"
+      }
+    }
+
+    fetch {
+      action {
+        contents: "Collect reviews"
+      }
+    }
+  }
+
+  moreSources {
+    display: .none
+  }
+
+  presets {
+    notes {
+      display: .none
+    }
+
+    keepass {
+      display: .none
+    }
+
+    farm {
+      display: .none
+    }
+  }
+
+  play {
+    description {
+      toggleOn {
+        display: .none
+      }
+
+      caption {
+        scope {
+          contents: "US store · English · Newest first"
+        }
+      }
+    }
+  }
+
+  reviews {
+    display: .none
+  }
+
+  games {
+    display: .none
+  }
+
+  forums {
+    display: .none
+  }
+
+  discussion {
+    display: .none
+  }
+
+  issues {
+    display: .none
+  }
+
+  header {
+    heading {
+      contents: "Google Play reviews"
+    }
+  }
+}

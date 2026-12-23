@@ -1,0 +1,347 @@
+import "./palette.elyx" as t
+import "./company-option.elyx" as options
+import "public/icons/Bitwarden.svg" as vault
+import "public/icons/Search.svg" as searchIcon
+import "public/icons/ChevronRight.svg" as chevron
+import "public/icons/1Password.svg" as password
+import "public/icons/KeePassXC.svg" as key
+import "public/icons/Joplin.svg" as notes
+import "public/icons/Notion.svg" as notion
+
+export Search = frame {
+  meta: {code: "src/Competitor.jsx#CompanySearch"},
+  width: 532px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 15px,
+  padding: [8px, 0px],
+  children: [
+    recent,
+    selections,
+    watchlist,
+    Bitwarden,
+    KeePassXC,
+    OnePassword,
+    more,
+    Joplin,
+    Notion,
+    footer
+  ],
+
+  recent = frame {
+    width: 500px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    padding: [2px, 0px],
+    children: [caption, clear],
+
+    caption = text {
+      fill: t.colors.soft,
+      contents: "Recent",
+      font-size: 12,
+      font-family: "Helvetica Neue"
+    }
+
+    clear = text {
+      fill: t.colors.soft,
+      contents: "Clear",
+      font-size: 12,
+      font-family: "Helvetica Neue"
+    }
+  }
+
+  selections = frame {
+    width: 500px,
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    padding: [10px, 0px],
+    children: [vaultChip, passwordChip, keyChip],
+
+    vaultChip = frame {
+      layout: {stack: {align-items: .center, item-gap: 7px}},
+      border: t.colors.line,
+      corner-radius: 18px,
+      padding: [6px, 9px],
+      children: [mark, label],
+
+      mark = asset {
+        width: 17px,
+        height: 17px,
+        contents: vault
+      }
+
+      label = text {
+        fill: t.colors.text,
+        contents: "Bitwarden",
+        font-size: 12,
+        font-family: "Helvetica Neue"
+      }
+    }
+
+    passwordChip = frame {
+      layout: {stack: {align-items: .center, item-gap: 7px}},
+      border: t.colors.line,
+      corner-radius: 18px,
+      padding: [6px, 9px],
+      children: [mark, label],
+
+      mark = asset {
+        width: 17px,
+        height: 17px,
+        contents: password
+      }
+
+      label = text {
+        fill: t.colors.text,
+        contents: "1Password",
+        font-size: 12,
+        font-family: "Helvetica Neue"
+      }
+    }
+
+    keyChip = frame {
+      layout: {stack: {align-items: .center, item-gap: 7px}},
+      border: t.colors.line,
+      corner-radius: 18px,
+      padding: [6px, 9px],
+      children: [mark, label],
+
+      mark = asset {
+        width: 17px,
+        height: 17px,
+        contents: key
+      }
+
+      label = text {
+        fill: t.colors.text,
+        contents: "KeePassXC",
+        font-size: 12,
+        font-family: "Helvetica Neue"
+      }
+    }
+  }
+
+  watchlist = frame {
+    width: 530px,
+    layout: {stack: {}},
+    fill: t.colors.field,
+    padding: [9px, 16px],
+    children: caption,
+
+    caption = text {
+      fill: t.colors.soft,
+      contents: "Most discussed in your watchlist",
+      font-size: 12,
+      font-family: "Helvetica Neue"
+    }
+  }
+
+  Bitwarden = frame : options.CompanyOption {
+    padding-top: 13px,
+    padding-left: 12px,
+    padding-bottom: 13px,
+    padding-right: 12px,
+
+    identity {
+      width: 220px,
+
+      company {
+        contents: "Bitwarden"
+      }
+
+      category {
+        contents: "bitwarden.com · Password manager"
+      }
+    }
+
+    domain {
+      width: 193px,
+      contents: "183 mentions     17% positive",
+      font-size: 12
+    }
+
+    mark {
+      contents: vault
+    }
+
+    action {
+      contents: chevron
+    }
+  }
+
+  KeePassXC = frame : options.CompanyOption {
+    padding-top: 13px,
+    padding-left: 12px,
+    padding-bottom: 13px,
+    padding-right: 12px,
+
+    identity {
+      width: 220px,
+
+      company {
+        contents: "KeePassXC"
+      }
+
+      category {
+        contents: "keepassxc.org · Password manager"
+      }
+    }
+
+    domain {
+      width: 193px,
+      contents: "150 mentions     26% positive",
+      font-size: 12
+    }
+
+    mark {
+      contents: key
+    }
+
+    action {
+      contents: chevron
+    }
+  }
+
+  OnePassword = frame : options.CompanyOption {
+    padding-top: 13px,
+    padding-left: 12px,
+    padding-bottom: 13px,
+    padding-right: 12px,
+
+    identity {
+      width: 220px,
+
+      company {
+        contents: "1Password"
+      }
+
+      category {
+        contents: "1password.com · Password manager"
+      }
+    }
+
+    domain {
+      width: 193px,
+      contents: "103 mentions     35% positive",
+      font-size: 12
+    }
+
+    mark {
+      contents: password
+    }
+
+    action {
+      contents: chevron
+    }
+  }
+
+  more = frame {
+    width: 530px,
+    layout: {stack: {}},
+    fill: t.colors.field,
+    padding: [9px, 16px],
+    children: caption,
+
+    caption = text {
+      fill: t.colors.soft,
+      contents: "Suggested",
+      font-size: 12,
+      font-family: "Helvetica Neue"
+    }
+  }
+
+  Joplin = frame : options.CompanyOption {
+    padding-top: 13px,
+    padding-left: 12px,
+    padding-bottom: 13px,
+    padding-right: 12px,
+
+    identity {
+      width: 220px,
+
+      company {
+        contents: "Joplin"
+      }
+
+      category {
+        contents: "joplinapp.org · Note-taking software"
+      }
+    }
+
+    domain {
+      width: 193px,
+      contents: "Analyze",
+      font-size: 12
+    }
+
+    mark {
+      contents: notes
+    }
+
+    action {
+      contents: chevron
+    }
+  }
+
+  Notion = frame : options.CompanyOption {
+    padding-top: 13px,
+    padding-left: 12px,
+    padding-bottom: 13px,
+    padding-right: 12px,
+
+    mark {
+      fill[0].color: t.colors.text,
+      contents: notion
+    }
+
+    identity {
+      width: 220px,
+
+      company {
+        contents: "Notion"
+      }
+
+      category {
+        contents: "notion.com · Productivity software"
+      }
+    }
+
+    domain {
+      width: 193px,
+      contents: "Analyze",
+      font-size: 12
+    }
+
+    action {
+      contents: chevron
+    }
+  }
+
+  footer = frame {
+    width: 500px,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    padding: [10px, 0px],
+    children: [symbol, privateLookup, source],
+
+    symbol = asset {
+      width: 15px,
+      height: 15px,
+      fill: t.colors.soft,
+      contents: searchIcon
+    }
+
+    privateLookup = text {
+      width: 345px,
+      fill: t.colors.soft,
+      contents: "Search this dataset privately",
+      font-size: 12,
+      font-family: "Helvetica Neue"
+    }
+
+    source = text {
+      fill: t.colors.dim,
+      contents: "Wikidata suggestions",
+      font-size: 12,
+      font-family: "Helvetica Neue"
+    }
+  }
+}

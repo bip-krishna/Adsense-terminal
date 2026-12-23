@@ -1,0 +1,146 @@
+import "./palette.elyx" as t
+import "./company-option.elyx" as options
+import "public/icons/Search.svg" as searchIcon
+import "public/icons/X.svg" as closeIcon
+import "public/icons/1Password.svg" as passwordIcon
+import "public/icons/Notion.svg" as notionIcon
+
+export Competitor = frame {
+  meta: {code: "src/Competitor.jsx#CompanySearch"},
+  width: 574px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 12px,
+  padding: 24px,
+  children: [header, controls, suggestions, privacy],
+
+  header = frame {
+    width: 524px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [heading, x],
+
+    heading = text {
+      fill: t.colors.text,
+      contents: "Add competitor",
+      font-size: 21,
+      font-family: "Helvetica Neue",
+      font-style: "Medium"
+    }
+
+    x = asset {
+      width: 18px,
+      height: 18px,
+      fill: t.colors.soft,
+      contents: closeIcon
+    }
+  }
+
+  controls = frame {
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [field, submit],
+
+    field = frame {
+      width: 410px,
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: 10px}},
+      fill: t.colors.rail,
+      border: t.colors.line,
+      corner-radius: 8px,
+      padding: [0px, 12px],
+      children: [search, hint],
+
+      search = asset {
+        width: 18px,
+        height: 18px,
+        fill: t.colors.dim,
+        contents: searchIcon
+      }
+
+      hint = text {
+        fill: t.colors.dim,
+        contents: "Company, product or ticker",
+        font-size: 14,
+        font-family: "Helvetica Neue"
+      }
+    }
+
+    submit = frame {
+      width: 104px,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: t.colors.orange,
+      corner-radius: 8px,
+      children: label,
+
+      label = text {
+        fill: t.colors.canvas,
+        contents: "Analyze",
+        font-size: 14,
+        font-family: "Helvetica Neue",
+        font-style: "Medium"
+      }
+    }
+  }
+
+  suggestions = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [caption, first, second, third],
+
+    caption = text {
+      fill: t.colors.dim,
+      contents: "SUGGESTED",
+      font-size: 11,
+      font-family: "Menlo"
+    }
+
+    first = frame : options.CompanyOption {
+      fill[0].color: t.colors.field
+    }
+
+    second = frame : options.CompanyOption {
+      mark {
+        contents: passwordIcon
+      }
+
+      identity {
+        company {
+          contents: "1Password"
+        }
+      }
+
+      domain {
+        contents: "1password.com"
+      }
+    }
+
+    third = frame : options.CompanyOption {
+      mark {
+        fill[0].color: t.colors.text,
+        contents: notionIcon
+      }
+
+      identity {
+        company {
+          contents: "Notion"
+        }
+
+        category {
+          contents: "Productivity software"
+        }
+      }
+
+      domain {
+        contents: "notion.com"
+      }
+    }
+  }
+
+  privacy = text {
+    width: 524px,
+    fill: t.colors.dim,
+    contents: "Suggestions use Wikidata. Analyze searches public sources and saves results locally.",
+    font-size: 12,
+    font-family: "Helvetica Neue"
+  }
+}

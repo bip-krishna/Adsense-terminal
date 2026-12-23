@@ -1,0 +1,53 @@
+import "./palette.elyx" as t
+import "public/icons/Bitwarden.svg" as brandImage
+import "public/icons/ArrowUpRight.svg" as arrow
+
+export CompanyOption = frame {
+  width: 524px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  corner-radius: 7px,
+  padding: [10px, 12px],
+  children: [mark, identity, domain, action],
+
+  mark = asset {
+    width: 26px,
+    height: 26px,
+    contents: brandImage
+  }
+
+  identity = frame {
+    width: 290px,
+    layout: {stack: {direction: .column, item-gap: 3px}},
+    children: [company, category],
+
+    company = text {
+      fill: t.colors.text,
+      contents: "Bitwarden",
+      font-size: 15,
+      font-family: "Helvetica Neue",
+      font-style: "Medium"
+    }
+
+    category = text {
+      fill: t.colors.dim,
+      contents: "Password manager",
+      font-size: 12,
+      font-family: "Helvetica Neue"
+    }
+  }
+
+  domain = text {
+    width: 120px,
+    fill: t.colors.soft,
+    contents: "bitwarden.com",
+    font-size: 13,
+    font-family: "Helvetica Neue"
+  }
+
+  action = asset {
+    width: 16px,
+    height: 16px,
+    fill: t.colors.soft,
+    contents: arrow
+  }
+}

@@ -1,0 +1,6 @@
+product,text,date,source,theme,sentiment,type,url
+Atlas,"I wish notes worked offline on my commute.",2026-10-09,Interview,Offline access,Neutral,Feature request,
+Atlas,"Search is fast, even on mobile.",2026-10-10,Survey,Search,Positive,Praise,
+Atlas,"I switched to Notebook because syncing was unreliable.",2026-10-11,Support,Sync,Negative,Switching,
+Notebook,"I love the simple editor.",2026-10-10,Interview,Ease of use,Positive,Praise,
+Notebook,"Please add PDF export.",2026-10-11,Survey,Export,Neutral,Feature request,

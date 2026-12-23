@@ -1,0 +1,130 @@
+import "./palette.elyx" as t
+import "public/icons/Cpu.svg" as imgCpu
+import "public/icons/ChevronDown.svg" as imgChevronDown
+import "public/icons/Search.svg" as imgSearch
+
+LocalModels = frame {
+  meta: {code: "src/App.jsx#ModelSetup"},
+  width: 450px,
+  height: 342px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 24px,
+  children: [
+    heading,
+    helperText,
+    providerLabel,
+    providerSelect,
+    portLabel,
+    portField,
+    findButton
+  ]
+}
+
+findButton = frame {
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  fill: t.colors.orange,
+  corner-radius: 7px,
+  padding: [0px, 13px],
+  children: [findIcon, findLabel]
+}
+
+findLabel = text {
+  fill: t.colors.canvas,
+  contents: "Find models",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+findIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.canvas,
+  contents: imgSearch
+}
+
+portField = frame {
+  width: 402px,
+  height: 40px,
+  layout: {stack: {align-items: .center}},
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 12px,
+  children: portNumber
+}
+
+portNumber = text {
+  fill: t.colors.text,
+  contents: "11434",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+portLabel = text {
+  fill: t.colors.soft,
+  contents: "Port",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+providerSelect = frame {
+  width: 402px,
+  height: 44px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 12px,
+  children: [providerIcon, providerName, selectorSpace, chevron]
+}
+
+chevron = asset {
+  width: 16px,
+  height: 16px,
+  fill: t.colors.soft,
+  contents: imgChevronDown
+}
+
+selectorSpace = frame {
+  width: 270px,
+  height: 1px
+}
+
+providerName = text {
+  fill: t.colors.text,
+  contents: "Ollama",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+providerIcon = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.soft,
+  contents: imgCpu
+}
+
+providerLabel = text {
+  fill: t.colors.soft,
+  contents: "Provider",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+helperText = text {
+  fill: t.colors.soft,
+  contents: "Choose a model server running on this computer.",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+heading = text {
+  fill: t.colors.text,
+  contents: "Local models",
+  font-size: 22,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}

@@ -1,0 +1,1637 @@
+import "./competitor.elyx" as companies
+import "./palette.elyx" as t
+import "public/icons/Search.svg" as imgSearch
+import "public/icons/Notion.svg" as imgNotion
+import "./search.elyx" as lookup
+import "public/icons/ChevronRight.svg" as imgChevronRight
+import "./find-feedback.elyx" as feedback
+import "public/icons/Appstore.svg" as imgAppstore
+import "public/icons/Download.svg" as imgDownload
+import "public/icons/ChevronDown.svg" as imgChevronDown
+import "./models.elyx" as models
+import "public/icons/Cpu.svg" as imgCpu
+import "src/Plots.jsx" as plots
+import "public/icons/Obsidian.svg" as imgObsidian
+import "public/icons/Linear.svg" as imgLinear
+import "public/icons/Clickup.svg" as imgClickup
+import "public/icons/Asana.svg" as imgAsana
+import "public/mark.svg" as imgmark
+import "public/icons/LayoutDashboard.svg" as imgLayoutDashboard
+import "public/icons/Columns2.svg" as imgColumns2
+import "public/icons/Messages.svg" as imgMessages
+import "public/icons/Bookmark.svg" as imgBookmark
+import "public/icons/Plus.svg" as imgPlus
+import "public/icons/Database.svg" as imgDatabase
+import "public/icons/Upload.svg" as imgUpload
+import "public/icons/Sparkles.svg" as imgSparkles
+import "public/icons/Calendar.svg" as imgCalendar
+import "public/icons/MessageCircle.svg" as imgMessageCircle
+import "public/icons/MoodSmile.svg" as imgMoodSmile
+import "public/icons/Bulb.svg" as imgBulb
+import "public/icons/ArrowsExchange.svg" as imgArrowsExchange
+import "public/icons/Reddit.svg" as imgReddit
+import "public/icons/G2.svg" as imgG2
+
+Overview = frame {
+  meta: {code: "src/App.jsx#Overview"},
+  width: 1440px,
+  height: 910px,
+  layout: {stack: {align-items: .center}},
+  fill: t.colors.canvas,
+  children: [Sidebar, mainWorkspace]
+}
+
+mainWorkspace = frame {
+  width: 1224px,
+  height: 910px,
+  layout: {stack: {direction: .column}},
+  children: [Toolbar, dashboardContent]
+}
+
+dashboardContent = frame {
+  width: 1224px,
+  height: 842px,
+  layout: {stack: {direction: .column, item-gap: 18px}},
+  padding: [22px, 28px],
+  children: [Product, metricsRow, analysisRow, feedbackRow]
+}
+
+feedbackRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  children: [Themes, Feed]
+}
+
+analysisRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  children: [Mentions, Sentiment]
+}
+
+metricsRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  children: [mentionMetric, positiveMetric, requestMetric, switchMetric]
+}
+
+Feed = frame {
+  width: 682px,
+  height: 266px,
+  layout: {stack: {direction: .column, item-gap: 22px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [feedHeader, redditRow, appStoreRow, gTwoRow]
+}
+
+gTwoRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [gTwoLogo, gTwoBody]
+}
+
+gTwoBody = frame {
+  layout: {stack: {direction: .column, item-gap: 9px}},
+  children: [gTwoSource, gTwoExcerpt]
+}
+
+gTwoExcerpt = text {
+  fill: t.colors.text,
+  contents: "Our team keeps meeting notes and project plans in one place.",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+gTwoSource = text {
+  fill: t.colors.dim,
+  contents: "G2",
+  font-size: 12,
+  font-family: "Helvetica Neue"
+}
+
+gTwoLogo = asset {
+  width: 20px,
+  height: 20px,
+  contents: imgG2
+}
+
+appStoreRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [appStoreLogo, appStoreBody]
+}
+
+appStoreBody = frame {
+  layout: {stack: {direction: .column, item-gap: 9px}},
+  children: [appStoreSource, appStoreExcerpt]
+}
+
+appStoreExcerpt = text {
+  fill: t.colors.text,
+  contents: "I wish I could edit my pages on the train without a connection.",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+appStoreSource = text {
+  fill: t.colors.dim,
+  contents: "App Store",
+  font-size: 12,
+  font-family: "Helvetica Neue"
+}
+
+appStoreLogo = asset {
+  width: 20px,
+  height: 20px,
+  contents: imgAppstore
+}
+
+redditRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [redditLogo, redditBody]
+}
+
+redditBody = frame {
+  layout: {stack: {direction: .column, item-gap: 9px}},
+  children: [redditSource, redditExcerpt]
+}
+
+redditExcerpt = text {
+  fill: t.colors.text,
+  contents: "Large databases still take a while to open on mobile.",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+redditSource = text {
+  fill: t.colors.dim,
+  contents: "Reddit",
+  font-size: 12,
+  font-family: "Helvetica Neue"
+}
+
+redditLogo = asset {
+  width: 20px,
+  height: 20px,
+  contents: imgReddit
+}
+
+feedHeader = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [evidenceTitle, feedSpace, viewAll]
+}
+
+viewAll = text {
+  fill: t.colors.orange,
+  contents: "View all",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+feedSpace = frame {
+  width: 410px,
+  height: 1px
+}
+
+evidenceTitle = text {
+  fill: t.colors.text,
+  contents: "Recent evidence",
+  font-size: 17,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+Themes = frame {
+  width: 470px,
+  height: 266px,
+  layout: {stack: {direction: .column, item-gap: 21px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [
+    themesTitle,
+    performanceRow,
+    pricingRow,
+    offlineRow,
+    collaborationRow,
+    mobileRow
+  ]
+}
+
+mobileRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [mobileName, mobileBar, mobileSpace, mobileCount]
+}
+
+mobileCount = text {
+  fill: t.colors.text,
+  contents: "97",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+mobileSpace = frame {
+  width: 168px,
+  height: 1px
+}
+
+mobileBar = frame {
+  width: 79px,
+  height: 8px,
+  fill: t.colors.orange,
+  corner-radius: 2px
+}
+
+mobileName = frame {
+  width: 124px,
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: mobileLabel
+}
+
+mobileLabel = text {
+  fill: t.colors.soft,
+  contents: "Mobile app",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+collaborationRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [
+    collaborationName,
+    collaborationBar,
+    collaborationSpace,
+    collaborationCount
+  ]
+}
+
+collaborationCount = text {
+  fill: t.colors.text,
+  contents: "138",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+collaborationSpace = frame {
+  width: 129px,
+  height: 1px
+}
+
+collaborationBar = frame {
+  width: 118px,
+  height: 8px,
+  fill: t.colors.orange,
+  corner-radius: 2px
+}
+
+collaborationName = frame {
+  width: 124px,
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: collaborationLabel
+}
+
+collaborationLabel = text {
+  fill: t.colors.soft,
+  contents: "Collaboration",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+offlineRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [offlineName, offlineBar, offlineSpace, offlineCount]
+}
+
+offlineCount = text {
+  fill: t.colors.text,
+  contents: "178",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+offlineSpace = frame {
+  width: 90px,
+  height: 1px
+}
+
+offlineBar = frame {
+  width: 157px,
+  height: 8px,
+  fill: t.colors.orange,
+  corner-radius: 2px
+}
+
+offlineName = frame {
+  width: 124px,
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: offlineLabel
+}
+
+offlineLabel = text {
+  fill: t.colors.soft,
+  contents: "Offline access",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+pricingRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [pricingName, pricingBar, pricingSpace, pricingCount]
+}
+
+pricingCount = text {
+  fill: t.colors.text,
+  contents: "264",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+pricingSpace = frame {
+  width: 51px,
+  height: 1px
+}
+
+pricingBar = frame {
+  width: 196px,
+  height: 8px,
+  fill: t.colors.orange,
+  corner-radius: 2px
+}
+
+pricingName = frame {
+  width: 124px,
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: pricingLabel
+}
+
+pricingLabel = text {
+  fill: t.colors.soft,
+  contents: "Pricing",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+performanceRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [
+    performanceName,
+    performanceBar,
+    performanceSpace,
+    performanceCount
+  ]
+}
+
+performanceCount = text {
+  fill: t.colors.text,
+  contents: "328",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+performanceSpace = frame {
+  width: 12px,
+  height: 1px
+}
+
+performanceBar = frame {
+  width: 235px,
+  height: 8px,
+  fill: t.colors.orange,
+  corner-radius: 2px
+}
+
+performanceName = frame {
+  width: 124px,
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: performanceLabel
+}
+
+performanceLabel = text {
+  fill: t.colors.soft,
+  contents: "Performance",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+themesTitle = text {
+  fill: t.colors.text,
+  contents: "Top themes",
+  font-size: 17,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+Sentiment = frame {
+  width: 436px,
+  height: 302px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [sentimentTitle, breakdown]
+}
+
+breakdown = frame {
+  height: 208px,
+  layout: {stack: {align-items: .center, item-gap: 32px}},
+  children: [ring, toneLegend]
+}
+
+toneLegend = frame {
+  layout: {stack: {direction: .column, item-gap: 21px}},
+  children: [positiveRow, neutralRow, negativeRow]
+}
+
+negativeRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [negativeSwatch, negativeKey, negativeSpace, negativeShare]
+}
+
+negativeShare = text {
+  fill: t.colors.text,
+  contents: "16%",
+  font-size: 15,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+negativeSpace = frame {
+  width: 33px,
+  height: 1px
+}
+
+negativeKey = text {
+  fill: t.colors.soft,
+  contents: "Negative",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+negativeSwatch = frame {
+  width: 9px,
+  height: 9px,
+  fill: t.colors.red,
+  corner-radius: 3px
+}
+
+neutralRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [neutralSwatch, neutralKey, neutralSpace, neutralShare]
+}
+
+neutralShare = text {
+  fill: t.colors.text,
+  contents: "22%",
+  font-size: 15,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+neutralSpace = frame {
+  width: 33px,
+  height: 1px
+}
+
+neutralKey = text {
+  fill: t.colors.soft,
+  contents: "Neutral",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+neutralSwatch = frame {
+  width: 9px,
+  height: 9px,
+  fill: t.colors.grey,
+  corner-radius: 3px
+}
+
+positiveRow = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [positiveSwatch, positiveKey, positiveSpace, positiveShare]
+}
+
+positiveShare = text {
+  fill: t.colors.text,
+  contents: "62%",
+  font-size: 15,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+positiveSpace = frame {
+  width: 33px,
+  height: 1px
+}
+
+positiveKey = text {
+  fill: t.colors.soft,
+  contents: "Positive",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+positiveSwatch = frame {
+  width: 9px,
+  height: 9px,
+  fill: t.colors.green,
+  corner-radius: 3px
+}
+
+ring = frame : plots.Ring {
+  width: 170px,
+  height: 170px
+}
+
+sentimentTitle = text {
+  fill: t.colors.text,
+  contents: "Sentiment breakdown",
+  font-size: 17,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+Mentions = frame {
+  width: 716px,
+  height: 302px,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [volumeHeading, trendPlot, dateScale]
+}
+
+dateScale = frame {
+  layout: {stack: {align-items: .center, item-gap: 65px}},
+  children: [
+    startDate,
+    secondDate,
+    thirdDate,
+    fourthDate,
+    fifthDate,
+    sixthDate,
+    endDate
+  ]
+}
+
+endDate = text {
+  fill: t.colors.dim,
+  contents: "Dec 22",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+sixthDate = text {
+  fill: t.colors.dim,
+  contents: "Dec 18",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+fifthDate = text {
+  fill: t.colors.dim,
+  contents: "Dec 13",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+fourthDate = text {
+  fill: t.colors.dim,
+  contents: "Dec 08",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+thirdDate = text {
+  fill: t.colors.dim,
+  contents: "Dec 03",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+secondDate = text {
+  fill: t.colors.dim,
+  contents: "Nov 28",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+startDate = text {
+  fill: t.colors.dim,
+  contents: "Nov 23",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+trendPlot = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [verticalScale, series]
+}
+
+series = frame : plots.Trend {
+  width: 638px,
+  height: 186px
+}
+
+verticalScale = frame {
+  width: 24px,
+  height: 190px,
+  layout: {stack: {direction: .column, item-gap: 29px}},
+  children: [axisHigh, axisUpper, axisMiddle, axisLower, axisLow]
+}
+
+axisLow = text {
+  fill: t.colors.dim,
+  contents: "0",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+axisLower = text {
+  fill: t.colors.dim,
+  contents: "20",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+axisMiddle = text {
+  fill: t.colors.dim,
+  contents: "40",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+axisUpper = text {
+  fill: t.colors.dim,
+  contents: "60",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+axisHigh = text {
+  fill: t.colors.dim,
+  contents: "80",
+  font-size: 11,
+  font-family: "Helvetica Neue"
+}
+
+volumeHeading = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [volumeTitle, legendSpace, currentLegend, priorLegend]
+}
+
+priorLegend = text {
+  fill: t.colors.dim,
+  contents: "Previous",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+currentLegend = text {
+  fill: t.colors.orange,
+  contents: "Current period",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+legendSpace = frame {
+  width: 295px,
+  height: 1px
+}
+
+volumeTitle = text {
+  fill: t.colors.text,
+  contents: "Mention volume",
+  font-size: 17,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+switchMetric = frame {
+  width: 280px,
+  height: 126px,
+  layout: {stack: {direction: .column, item-gap: 11px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [switchHeading, switchBody]
+}
+
+switchBody = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [switchFigures, spark3]
+}
+
+spark3 = frame : plots.Trend {
+  props: {color: t.colors.violet, seed: 6, spark: .true},
+  width: 116px,
+  height: 42px
+}
+
+switchFigures = frame {
+  width: 108px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  children: [switchValue, switchChange]
+}
+
+switchChange = text {
+  fill: t.colors.red,
+  contents: "−6.5%",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+switchValue = text {
+  fill: t.colors.text,
+  contents: "86",
+  font-size: 28,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+switchHeading = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [switchIcon, switchLabel]
+}
+
+switchLabel = text {
+  fill: t.colors.soft,
+  contents: "Switching mentions",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+switchIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.dim,
+  contents: imgArrowsExchange
+}
+
+requestMetric = frame {
+  width: 280px,
+  height: 126px,
+  layout: {stack: {direction: .column, item-gap: 11px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [requestHeading, requestBody]
+}
+
+requestBody = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [requestFigures, spark2]
+}
+
+spark2 = frame : plots.Trend {
+  props: {color: t.colors.blue, seed: 5, spark: .true},
+  width: 116px,
+  height: 42px
+}
+
+requestFigures = frame {
+  width: 108px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  children: [requestValue, requestChange]
+}
+
+requestChange = text {
+  fill: t.colors.green,
+  contents: "+12.3%",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+requestValue = text {
+  fill: t.colors.text,
+  contents: "248",
+  font-size: 28,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+requestHeading = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [requestIcon, requestLabel]
+}
+
+requestLabel = text {
+  fill: t.colors.soft,
+  contents: "Feature requests",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+requestIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.dim,
+  contents: imgBulb
+}
+
+positiveMetric = frame {
+  width: 280px,
+  height: 126px,
+  layout: {stack: {direction: .column, item-gap: 11px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [positiveHeading, positiveBody]
+}
+
+positiveBody = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [positiveFigures, spark1]
+}
+
+spark1 = frame : plots.Trend {
+  props: {color: t.colors.green, seed: 4, spark: .true},
+  width: 116px,
+  height: 42px
+}
+
+positiveFigures = frame {
+  width: 108px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  children: [positiveValue, positiveChange]
+}
+
+positiveChange = text {
+  fill: t.colors.green,
+  contents: "+4.8 pp",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+positiveValue = text {
+  fill: t.colors.text,
+  contents: "62.0%",
+  font-size: 28,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+positiveHeading = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [positiveIcon, positiveLabel]
+}
+
+positiveLabel = text {
+  fill: t.colors.soft,
+  contents: "Positive sentiment",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+positiveIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.dim,
+  contents: imgMoodSmile
+}
+
+mentionMetric = frame {
+  width: 280px,
+  height: 126px,
+  layout: {stack: {direction: .column, item-gap: 11px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: 20px,
+  children: [mentionHeading, mentionBody]
+}
+
+mentionBody = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [mentionFigures, spark0]
+}
+
+spark0 = frame : plots.Trend {
+  props: {color: t.colors.orange, seed: 3, spark: .true},
+  width: 116px,
+  height: 42px
+}
+
+mentionFigures = frame {
+  width: 108px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  children: [mentionValue, mentionChange]
+}
+
+mentionChange = text {
+  fill: t.colors.green,
+  contents: "+18.2%",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+mentionValue = text {
+  fill: t.colors.text,
+  contents: "1,284",
+  font-size: 28,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+mentionHeading = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [mentionIcon, mentionLabel]
+}
+
+mentionLabel = text {
+  fill: t.colors.soft,
+  contents: "Mentions",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+mentionIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.dim,
+  contents: imgMessageCircle
+}
+
+Product = frame {
+  width: 1168px,
+  height: 48px,
+  layout: {stack: {align-items: .center, item-gap: 10px}},
+  children: [
+    productBadge,
+    productName,
+    productArrow,
+    datasetSelector,
+    identitySpace,
+    periodPicker,
+    exportButton
+  ]
+}
+
+exportButton = frame {
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: [0px, 13px],
+  children: [exportIcon, exportText]
+}
+
+exportText = text {
+  fill: t.colors.text,
+  contents: "Export",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+exportIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.soft,
+  contents: imgDownload
+}
+
+periodPicker = frame {
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: [0px, 13px],
+  children: [calendarIcon, periodLabel]
+}
+
+periodLabel = text {
+  fill: t.colors.text,
+  contents: "Last 30 days",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+calendarIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.soft,
+  contents: imgCalendar
+}
+
+identitySpace = frame {
+  width: 611px,
+  height: 1px
+}
+
+datasetSelector = frame {
+  height: 24px,
+  layout: {stack: {align-items: .center}},
+  fill: t.colors.field,
+  corner-radius: 4px,
+  padding: [0px, 8px],
+  children: datasetName
+}
+
+datasetName = text {
+  fill: t.colors.soft,
+  contents: "Sample data",
+  font-size: 12,
+  font-family: "Helvetica Neue"
+}
+
+productArrow = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.soft,
+  contents: imgChevronDown
+}
+
+productName = text {
+  fill: t.colors.text,
+  contents: "Notion",
+  font-size: 28,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+productBadge = frame {
+  width: 42px,
+  height: 42px,
+  layout: {stack: {align-items: .center}},
+  fill: rgb(98.0392%, 98.0392%, 98.0392%),
+  corner-radius: 5px,
+  padding: 3px,
+  children: productMark
+}
+
+productMark = asset {
+  width: 36px,
+  height: 36px,
+  contents: imgNotion
+}
+
+Toolbar = frame {
+  width: 1224px,
+  height: 68px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 28px],
+  children: [
+    workspace,
+    crumbArrow,
+    pageName,
+    crumbSpace,
+    searchField,
+    toolsSpace,
+    importButton,
+    askButton
+  ]
+}
+
+askButton = frame {
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  fill: t.colors.orange,
+  corner-radius: 7px,
+  padding: [0px, 13px],
+  children: [askIcon, askText]
+}
+
+askText = text {
+  fill: t.colors.canvas,
+  contents: "Ask AI",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+askIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.canvas,
+  contents: imgSparkles
+}
+
+importButton = frame {
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: [0px, 13px],
+  children: [importIcon, importText]
+}
+
+importText = text {
+  fill: t.colors.text,
+  contents: "Import data",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+importIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.soft,
+  contents: imgUpload
+}
+
+toolsSpace = frame {
+  width: 157px,
+  height: 1px
+}
+
+searchField = frame {
+  width: 372px,
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 10px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 7px,
+  padding: [0px, 12px],
+  connections: {target: lookup.Search},
+  children: [searchIcon, searchPlaceholder, keySpace, shortcut]
+}
+
+shortcut = text {
+  fill: t.colors.dim,
+  contents: "⌘ K",
+  font-size: 12,
+  font-family: "Helvetica Neue"
+}
+
+keySpace = frame {
+  width: 112px,
+  height: 1px
+}
+
+searchPlaceholder = text {
+  fill: t.colors.dim,
+  contents: "Search companies or tickers",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+searchIcon = asset {
+  width: 17px,
+  height: 17px,
+  fill: t.colors.dim,
+  contents: imgSearch
+}
+
+crumbSpace = frame {
+  width: 118px,
+  height: 1px
+}
+
+pageName = text {
+  fill: t.colors.text,
+  contents: "Overview",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+crumbArrow = asset {
+  width: 15px,
+  height: 15px,
+  fill: t.colors.dim,
+  contents: imgChevronRight
+}
+
+workspace = text {
+  fill: t.colors.dim,
+  contents: "Workspace",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+Sidebar = frame {
+  width: 216px,
+  height: 910px,
+  layout: {stack: {direction: .column, item-gap: 7px}},
+  fill: t.colors.rail,
+  padding: 16px,
+  children: [
+    brand,
+    brandSpace,
+    workspaceHeading,
+    overviewLink,
+    compareLink,
+    evidenceLink,
+    savedLink,
+    newCompetitor,
+    manualSource,
+    navSpace,
+    watchHeader,
+    notionRow,
+    obsidianRow,
+    linearRow,
+    clickupRow,
+    asanaRow,
+    railSpace,
+    dataLink,
+    modelButton,
+    status
+  ]
+}
+
+status = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  padding: [0px, 12px],
+  children: [connectionDot, localLabel]
+}
+
+localLabel = text {
+  fill: t.colors.soft,
+  contents: "Local workspace",
+  font-size: 13,
+  font-family: "Helvetica Neue"
+}
+
+connectionDot = frame {
+  width: 7px,
+  height: 7px,
+  fill: t.colors.green,
+  corner-radius: 4px
+}
+
+modelButton = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  connections: {target: models.LocalModels},
+  children: [modelGlyph, modelLabel]
+}
+
+modelLabel = text {
+  fill: t.colors.soft,
+  contents: "Local models",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+modelGlyph = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.soft,
+  contents: imgCpu
+}
+
+dataLink = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [dataGlyph, dataLabel]
+}
+
+dataLabel = text {
+  fill: t.colors.soft,
+  contents: "Data sources",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+dataGlyph = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.soft,
+  contents: imgDatabase
+}
+
+railSpace = frame {
+  width: 1px,
+  height: 59px
+}
+
+newCompetitor = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  connections: {target: companies.Competitor},
+  children: [addMark, addName],
+
+  addMark = asset {
+    width: 18px,
+    height: 18px,
+    fill: t.colors.orange,
+    contents: imgPlus
+  }
+
+  addName = text {
+    fill: t.colors.orange,
+    contents: "Add competitor",
+    font-size: 14,
+    font-family: "Helvetica Neue",
+    font-style: "Medium"
+  }
+}
+
+manualSource = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  connections: {target: feedback.FindFeedback},
+  children: [sourceMark, sourceName],
+
+  sourceMark = asset {
+    width: 18px,
+    height: 18px,
+    fill: t.colors.soft,
+    contents: imgDatabase
+  }
+
+  sourceName = text {
+    fill: t.colors.soft,
+    contents: "Find feedback",
+    font-size: 14,
+    font-family: "Helvetica Neue",
+    font-style: "Medium"
+  }
+}
+
+watchHeader = frame {
+  layout: {stack: {align-items: .center, item-gap: 9px}},
+  children: [watchHeading, watchSpace, addProduct]
+}
+
+addProduct = asset {
+  width: 16px,
+  height: 16px,
+  fill: t.colors.dim,
+  contents: imgPlus,
+  connections: {target: companies.Competitor}
+}
+
+watchSpace = frame {
+  width: 75px,
+  height: 1px
+}
+
+watchHeading = text {
+  fill: t.colors.dim,
+  contents: "   WATCHLIST",
+  font-size: 11,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+navSpace = frame {
+  width: 1px,
+  height: 1px
+}
+
+savedLink = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [savedGlyph, savedLabel]
+}
+
+savedLabel = text {
+  fill: t.colors.soft,
+  contents: "Saved",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+savedGlyph = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.soft,
+  contents: imgBookmark
+}
+
+evidenceLink = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [evidenceGlyph, evidenceLabel]
+}
+
+evidenceLabel = text {
+  fill: t.colors.soft,
+  contents: "Evidence",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+evidenceGlyph = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.soft,
+  contents: imgMessages
+}
+
+compareLink = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [compareGlyph, compareLabel]
+}
+
+compareLabel = text {
+  fill: t.colors.soft,
+  contents: "Compare",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+compareGlyph = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.soft,
+  contents: imgColumns2
+}
+
+overviewLink = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  fill: t.colors.active,
+  corner-radius: 7px,
+  padding: [0px, 12px],
+  children: [overviewGlyph, overviewLabel]
+}
+
+overviewLabel = text {
+  fill: t.colors.orange,
+  contents: "Overview",
+  font-size: 14,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+overviewGlyph = asset {
+  width: 18px,
+  height: 18px,
+  fill: t.colors.orange,
+  contents: imgLayoutDashboard
+}
+
+workspaceHeading = text {
+  fill: t.colors.dim,
+  contents: "   WORKSPACE",
+  font-size: 11,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+brandSpace = frame {
+  width: 1px,
+  height: 1px
+}
+
+brand = frame {
+  width: 184px,
+  height: 48px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  padding: [0px, 10px],
+  children: [brandMark, wordmark]
+}
+
+wordmark = text {
+  fill: t.colors.text,
+  contents: "Adspace",
+  font-size: 22,
+  font-family: "Helvetica Neue",
+  font-style: "Medium"
+}
+
+brandMark = asset {
+  width: 30px,
+  height: 30px,
+  contents: imgmark
+}
+
+asanaRow = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [asanaGlyph, asanaName]
+}
+
+asanaName = text {
+  fill: t.colors.soft,
+  contents: "Asana",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+asanaGlyph = asset {
+  width: 18px,
+  height: 18px,
+  contents: imgAsana
+}
+
+clickupRow = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [clickupGlyph, clickupName]
+}
+
+clickupName = text {
+  fill: t.colors.soft,
+  contents: "ClickUp",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+clickupGlyph = asset {
+  width: 18px,
+  height: 18px,
+  contents: imgClickup
+}
+
+linearRow = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [linearGlyph, linearName]
+}
+
+linearName = text {
+  fill: t.colors.soft,
+  contents: "Linear",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+linearGlyph = asset {
+  width: 18px,
+  height: 18px,
+  contents: imgLinear
+}
+
+obsidianRow = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [0px, 12px],
+  children: [obsidianGlyph, obsidianName]
+}
+
+obsidianName = text {
+  fill: t.colors.soft,
+  contents: "Obsidian",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+obsidianGlyph = asset {
+  width: 18px,
+  height: 18px,
+  contents: imgObsidian
+}
+
+notionRow = frame {
+  width: 184px,
+  height: 40px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  fill: t.colors.field,
+  corner-radius: 7px,
+  padding: [0px, 12px],
+  children: [notionBadge, notionName]
+}
+
+notionName = text {
+  fill: t.colors.text,
+  contents: "Notion",
+  font-size: 14,
+  font-family: "Helvetica Neue"
+}
+
+notionBadge = frame {
+  width: 18px,
+  height: 18px,
+  layout: {stack: {align-items: .center}},
+  fill: rgb(98.0392%, 98.0392%, 98.0392%),
+  corner-radius: 5px,
+  padding: 3px,
+  children: notionGlyph
+}
+
+notionGlyph = asset {
+  width: 12px,
+  height: 12px,
+  contents: imgNotion
+}

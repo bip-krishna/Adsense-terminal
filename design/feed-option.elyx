@@ -1,0 +1,80 @@
+import "./palette.elyx" as t
+import "public/icons/Firefox.svg" as firefox
+import "public/icons/Check.svg" as check
+
+export SourceOption = frame {
+  width: 524px,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  fill: t.colors.rail,
+  border: t.colors.line,
+  corner-radius: 8px,
+  padding: 14px,
+  children: [description, field],
+
+  description = frame {
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [glyph, caption, toggleOn],
+
+    glyph = asset {
+      width: 22px,
+      height: 22px,
+      contents: firefox
+    }
+
+    caption = frame {
+      width: 434px,
+      layout: {stack: {align-items: .center, item-gap: 10px}},
+      children: [name, scope],
+
+      name = text {
+        fill: t.colors.text,
+        contents: "Firefox Add-ons",
+        font-size: 14,
+        font-family: "Helvetica Neue",
+        font-style: "Medium"
+      }
+
+      scope = text {
+        fill: t.colors.dim,
+        contents: "Written reviews and ratings",
+        font-size: 13,
+        font-family: "Helvetica Neue"
+      }
+    }
+
+    toggleOn = frame {
+      width: 18px,
+      height: 18px,
+      layout: {stack: {}},
+      fill: t.colors.orange,
+      corner-radius: 4px,
+      padding: 2px,
+      children: tick,
+
+      tick = asset {
+        width: 14px,
+        height: 14px,
+        fill: t.colors.canvas,
+        contents: check
+      }
+    }
+  }
+
+  field = frame {
+    width: 496px,
+    height: 36px,
+    layout: {stack: {align-items: .center}},
+    fill: t.colors.panel,
+    border: t.colors.line,
+    corner-radius: 6px,
+    padding: [0px, 12px],
+    children: value,
+
+    value = text {
+      fill: t.colors.soft,
+      contents: "bitwarden-password-manager",
+      font-size: 12,
+      font-family: "Menlo"
+    }
+  }
+}

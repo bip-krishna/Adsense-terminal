@@ -1,0 +1,376 @@
+import "public/icons/Steam.svg" as steamLogo
+import "public/icons/Forums.svg" as forumsLogo
+import "public/icons/Googleplay.svg" as playLogo
+import "public/icons/Appstore.svg" as appLogo
+import "public/icons/YouTube.svg" as videoLogo
+import "./palette.elyx" as t
+import "./feed-option.elyx" as feeds
+import "public/icons/HackerNews.svg" as hn
+import "public/icons/GitHub.svg" as gh
+import "public/icons/X.svg" as x
+import "public/icons/Download.svg" as pull
+import "public/icons/ChevronDown.svg" as arrow
+
+export FindFeedback = frame {
+  meta: {code: "src/Feeds.jsx#FindFeedback"},
+  width: 572px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: t.colors.panel,
+  border: t.colors.line,
+  corner-radius: 12px,
+  padding: 24px,
+  children: [
+    header,
+    moreSources,
+    productField,
+    presets,
+    play,
+    reviews,
+    games,
+    forums,
+    discussion,
+    issues,
+    privacy,
+    actions
+  ],
+
+  header = frame {
+    layout: {stack: {align-items: .center}},
+    children: [heading, close],
+
+    heading = text {
+      width: 504px,
+      fill: t.colors.text,
+      contents: "Find feedback",
+      font-size: 21,
+      font-family: "Helvetica Neue",
+      font-style: "Medium"
+    }
+
+    close = asset {
+      width: 18px,
+      height: 18px,
+      fill: t.colors.soft,
+      contents: x
+    }
+  }
+
+  moreSources = frame {
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [android, bulk, divider, apple, files, space, video, reader],
+
+    android = asset {
+      width: 18px,
+      height: 18px,
+      contents: playLogo
+    }
+
+    bulk = text {
+      fill: t.colors.soft,
+      contents: "Play reviews",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    divider = frame {
+      width: 6px,
+      height: 1px
+    }
+
+    apple = asset {
+      width: 18px,
+      height: 18px,
+      contents: appLogo
+    }
+
+    files = text {
+      fill: t.colors.soft,
+      contents: "App Store & Play files",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    space = frame {
+      width: 6px,
+      height: 1px
+    }
+
+    video = asset {
+      width: 18px,
+      height: 18px,
+      contents: videoLogo
+    }
+
+    reader = text {
+      fill: t.colors.soft,
+      contents: "YouTube comments",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+  }
+
+  productField = frame {
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [label, field],
+
+    label = text {
+      fill: t.colors.soft,
+      contents: "Product",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    field = frame {
+      width: 524px,
+      height: 40px,
+      layout: {stack: {align-items: .center}},
+      fill: t.colors.rail,
+      border: t.colors.line,
+      corner-radius: 7px,
+      padding: [0px, 12px],
+      children: value,
+
+      value = text {
+        fill: t.colors.text,
+        contents: "Bitwarden",
+        font-size: 14,
+        font-family: "Helvetica Neue"
+      }
+    }
+  }
+
+  presets = frame {
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    children: [examples, keeper, password, notes, keepass, farm],
+
+    keepass = text {
+      fill: t.colors.orange,
+      contents: "KeePassXC",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    farm = text {
+      fill: t.colors.orange,
+      contents: "Stardew Valley",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    examples = text {
+      fill: t.colors.dim,
+      contents: "Try",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    keeper = text {
+      fill: t.colors.orange,
+      contents: "Bitwarden",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    password = text {
+      fill: t.colors.orange,
+      contents: "1Password",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+
+    notes = text {
+      fill: t.colors.orange,
+      contents: "Joplin",
+      font-size: 13,
+      font-family: "Helvetica Neue"
+    }
+  }
+
+  play = frame : feeds.SourceOption {
+    description {
+      glyph {
+        contents: playLogo
+      }
+
+      caption {
+        name {
+          contents: "Google Play"
+        }
+
+        scope {
+          contents: "Quick preview · Up to 3 US highlights"
+        }
+      }
+    }
+
+    field {
+      value {
+        contents: "com.x8bit.bitwarden"
+      }
+    }
+  }
+
+  forums = frame : feeds.SourceOption {
+    description {
+      glyph {
+        contents: forumsLogo
+      }
+
+      caption {
+        name {
+          contents: "Product forums"
+        }
+
+        scope {
+          contents: "Recent posts or a public thread"
+        }
+      }
+    }
+
+    field {
+      value {
+        contents: "community.bitwarden.com"
+      }
+    }
+  }
+
+  games = frame : feeds.SourceOption {
+    overrides: [remove(feeds.SourceOption.field)],
+
+    description {
+      toggleOn {
+        overrides: [remove(feeds.SourceOption.description.toggleOn.tick)],
+        border[0].color: t.colors.dim,
+        fill[0].color: t.colors.field
+      }
+
+      glyph {
+        contents: steamLogo
+      }
+
+      caption {
+        scope {
+          contents: "Recent English reviews and recommendations"
+        }
+
+        name {
+          contents: "Steam"
+        }
+      }
+    }
+  }
+
+  reviews = frame : feeds.SourceOption {}
+
+  discussion = frame : feeds.SourceOption {
+    description {
+      glyph {
+        contents: hn
+      }
+
+      caption {
+        name {
+          contents: "Hacker News"
+        }
+
+        scope {
+          contents: "Comments matching your search"
+        }
+      }
+    }
+
+    field {
+      value {
+        contents: "Bitwarden"
+      }
+    }
+  }
+
+  issues = frame : feeds.SourceOption {
+    description {
+      glyph {
+        contents: gh
+      }
+
+      caption {
+        name {
+          contents: "GitHub"
+        }
+
+        scope {
+          contents: "Public repository issues"
+        }
+      }
+    }
+
+    field {
+      value {
+        contents: "bitwarden/clients"
+      }
+    }
+  }
+
+  privacy = text {
+    fill: t.colors.soft,
+    contents: "Only selected searches and IDs go to public sources. Results stay on this device.",
+    font-size: 13,
+    font-family: "Helvetica Neue"
+  }
+
+  actions = frame {
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    children: [limit, space, fetch],
+
+    limit = frame {
+      height: 36px,
+      layout: {stack: {align-items: .center, item-gap: 10px}},
+      border: t.colors.line,
+      corner-radius: 7px,
+      padding: [0px, 12px],
+      children: [count, more],
+
+      count = text {
+        fill: t.colors.text,
+        contents: "Up to 50 per source",
+        font-size: 13,
+        font-family: "Helvetica Neue"
+      }
+
+      more = asset {
+        width: 15px,
+        height: 15px,
+        fill: t.colors.dim,
+        contents: arrow
+      }
+    }
+
+    space = frame {
+      width: 196px,
+      height: 1px
+    }
+
+    fetch = frame {
+      height: 36px,
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      fill: t.colors.orange,
+      corner-radius: 7px,
+      padding: [0px, 14px],
+      children: [download, action],
+
+      download = asset {
+        width: 17px,
+        height: 17px,
+        fill: t.colors.canvas,
+        contents: pull
+      }
+
+      action = text {
+        fill: t.colors.canvas,
+        contents: "Fetch feedback",
+        font-size: 14,
+        font-family: "Helvetica Neue",
+        font-style: "Medium"
+      }
+    }
+  }
+}
